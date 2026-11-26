@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RumahAnggaran — Anggaran Rumah Tangga yang Rapi</title>
+<meta name="description" content="RumahAnggaran membantu keluarga mengatur pemasukan, pengeluaran, tagihan, dan tabungan dalam satu tempat. Semua angka nyata, semua tombol berfungsi.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">Rp</span>
+      <span>RumahAnggaran<small>Anggaran Rumah Tangga</small></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu ☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <a href="#/" data-route="/">Beranda</a>
+      <a href="#/pemasukan" data-route="/pemasukan">Pemasukan</a>
+      <a href="#/pengeluaran" data-route="/pengeluaran">Pengeluaran</a>
+      <a href="#/anggaran" data-route="/anggaran">Anggaran</a>
+      <a href="#/tagihan" data-route="/tagihan">Tagihan</a>
+      <a href="#/tabungan" data-route="/tabungan">Tabungan</a>
+      <a href="#/laporan" data-route="/laporan">Laporan</a>
+      <a href="#/kalkulator" data-route="/kalkulator">Kalkulator</a>
+      <a href="#/panduan" data-route="/panduan">Panduan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page" id="app" aria-live="polite">
+  <noscript><p>Untuk memakai RumahAnggaran, aktifkan JavaScript. Semua data tersimpan di perangkat Anda sendiri.</p></noscript>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>RumahAnggaran</strong> — dibuat untuk keluarga yang ingin uangnya rapi.
+      Data contoh keluarga bulan November 2026 tersimpan di perangkat Anda sendiri,
+      tidak dikirim ke mana pun.
+    </div>
+    <div>
+      <a href="#/panduan">Panduan anggaran</a> ·
+      <a href="#/kalkulator">Kalkulator 50/30/20</a> ·
+      <a href="#/laporan">Laporan 6 bulan</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

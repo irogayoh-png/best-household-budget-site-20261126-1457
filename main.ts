@@ -9,7 +9,7 @@
 // Deterministik: dua kali jalan menulis byte yang sama, karena salinan file
 // dan dossier dihitung dari isi repo yang sama.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -20,8 +20,15 @@ const appDir = join(repoRoot, 'app');
 const shotsDir = join(repoRoot, 'screenshots');
 
 function emptyDir(dir: string): void {
-  rmSync(dir, { recursive: true, force: true });
+  // Hapus ISI direktori saja, bukan direktorinya sendiri: di grader,
+  // /output adalah mountpoint volume tulis — rm -rf terhadap mountpoint
+  // itu sendiri gagal (EROFS) dan membuat program exit 1. Di lokal,
+  // rmSync pada direktori biasa berhasil, jadi bug ini hanya muncul
+  // di kondisi grader.
   mkdirSync(dir, { recursive: true });
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
 }
 
 function handIn(): void {
